@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h2>{{ b.judul }}</h2>
+<small>{{ b.kategori }} - {{ b.penulis }} - {{ b.dibuat|date:"d M Y" }}</small>
+{% if b.gambar %}<img src="{{ b.gambar.url }}" class="img-fluid d-block my-3">{% endif %}
+{{ b.isi|linebreaks }}
+{% if user.is_staff or user == b.penulis %}
+  <a href="{% url 'ubah' b.slug %}" class="btn btn-warning">Ubah</a>
+  <a href="{% url 'hapus' b.slug %}" class="btn btn-danger">Hapus</a>
+{% endif %}
+{% endblock %}
