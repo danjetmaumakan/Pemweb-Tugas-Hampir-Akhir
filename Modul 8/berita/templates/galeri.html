@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h2>Galeri</h2>
+{% if user.is_authenticated %}
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}{{ form.as_p }}
+  <button class="btn btn-primary">Unggah</button>
+</form>
+{% endif %}
+<div class="row g-3 mt-2">
+{% for g in page %}
+  <div class="col-6 col-md-3">
+    <img src="{{ g.gambar.url }}" class="img-fluid">
+    <p>{{ g.judul }}</p>
+    {% if user.is_staff or user == g.pengunggah %}
+    <form method="post" action="{% url 'hapus_foto' g.pk %}" onsubmit="return confirm('Hapus foto ini?')">
+      {% csrf_token %}<button class="btn btn-sm btn-danger">Hapus</button>
+    </form>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>Belum ada foto.</p>
+{% endfor %}
+</div>
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Sebelumnya</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Berikutnya</a>{% endif %}
+{% endblock %}

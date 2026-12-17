@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h4>Yakin ingin menghapus "{{ b.judul }}"?</h4>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Ya, hapus</button>
+  <a href="{% url 'detail' b.slug %}">Batal</a>
+</form>
+{% endblock %}
