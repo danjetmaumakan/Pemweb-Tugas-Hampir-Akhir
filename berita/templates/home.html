@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block isi %}
+<div class="p-5 bg-light rounded">
+  <h1>Kabar Kampus</h1>
+  <p>Portal berita kegiatan mahasiswa.</p>
+</div>
+
+<h3 class="mt-4">Berita Terbaru</h3>
+{% for b in terbaru %}
+  <p><a href="{% url 'detail' b.slug %}">{{ b.judul }}</a></p>
+{% empty %}
+  <p>Belum ada berita.</p>
+{% endfor %}
+<h3 class="mt-4">Galeri</h3>
+<div class="row g-3">
+  {% for g in foto %}<div class="col-6 col-md-3"><img src="{{ g.gambar.url }}" class="img-fluid"></div>{% endfor %}
+</div>
+{% endblock %}

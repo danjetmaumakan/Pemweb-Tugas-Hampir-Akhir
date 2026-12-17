@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h4>Kata kunci: "{{ q }}" ({{ page.paginator.count }} hasil)</h4>
+{% for b in page %}
+  <p><a href="{% url 'detail' b.slug %}">{{ b.judul }}</a></p>
+{% empty %}
+  <p>Data tidak ditemukan. Coba kata kunci lain.</p>
+{% endfor %}
+{% if page.has_previous %}<a href="?q={{ q|urlencode }}&page={{ page.previous_page_number }}">Sebelumnya</a>{% endif %}
+{% if page.has_next %}<a href="?q={{ q|urlencode }}&page={{ page.next_page_number }}">Berikutnya</a>{% endif %}
+{% endblock %}

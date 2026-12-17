@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h2>Daftar Berita</h2>
+<p><a href="?">Semua</a>
+  {% for k in kategori %} | <a href="?kategori={{ k.id }}">{{ k }}</a>{% endfor %}
+</p>
+{% for b in page %}
+  <h4><a href="{% url 'detail' b.slug %}">{{ b.judul }}</a></h4>
+  <p>{{ b.kategori }} - {{ b.isi|truncatewords:20 }}</p>
+{% empty %}
+  <p>Belum ada berita.</p>
+{% endfor %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&kategori={{ aktif }}">Sebelumnya</a>{% endif %}
+Halaman {{ page.number }} / {{ page.paginator.num_pages }}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&kategori={{ aktif }}">Berikutnya</a>{% endif %}
+{% endblock %}
