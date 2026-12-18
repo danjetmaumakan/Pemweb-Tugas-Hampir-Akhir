@@ -1,0 +1,21 @@
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database lokal & file sensitif
+db.sqlite3
+.env
+
+# File media & static hasil build
+/staticfiles/
+/media/
+
+# Konfigurasi editor
+.vscode/
+.idea/
+.DS_Store

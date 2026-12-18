@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h2>{{ judul }}</h2>
+<form method="post">
+  {% csrf_token %}{{ form.as_p }}
+  <button class="btn btn-primary">{{ judul }}</button>
+</form>
+{% endblock %}

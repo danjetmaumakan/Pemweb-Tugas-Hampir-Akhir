@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kabar Kampus</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  {% load static %}
+<link href="{% static 'style.css' %}" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar bg-dark" data-bs-theme="dark">
+    <div class="container justify-content-start gap-3">
+      <a class="navbar-brand" href="{% url 'home' %}">Kabar Kampus</a>
+      <a class="nav-link text-white" href="{% url 'about' %}">About</a>
+      <a class="nav-link text-white" href="{% url 'daftar' %}">Berita</a>
+      <a class="nav-link text-white" href="{% url 'galeri' %}">Galeri</a>
+      <a class="nav-link text-white" href="{% url 'kontak' %}">Kontak</a>
+
+      <form action="{% url 'cari' %}">
+        <input name="q" class="form-control" placeholder="Cari...">
+      </form>
+
+      {% if user.is_authenticated %}
+        <a class="nav-link text-white" href="{% url 'tambah' %}">+ Tambah</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-light">Logout</button>
+        </form>
+      {% else %}
+        <a class="nav-link text-white" href="{% url 'login' %}">Login</a>
+        <a class="nav-link text-white" href="{% url 'register' %}">Daftar</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div class="container my-4">
+    {% for m in messages %}
+      <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}success{% endif %}">{{ m }}</div>
+    {% endfor %}
+
+    {% block isi %}{% endblock %}
+  </div>
+</body>
+</html>

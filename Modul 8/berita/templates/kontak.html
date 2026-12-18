@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block isi %}
+<h2>Kontak</h2>
+<p>Alamat: ...<br>Email: ...<br>Instagram: ...</p>
+<form method="post">
+  {% csrf_token %}{{ form.as_p }}
+  <button class="btn btn-primary">Kirim</button>
+</form>
+{% endblock %}
